@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
   "name": "Airiti 勾選論文批次下載器",
-  "version": "1.0.1",
-  "description": "自動點擊已勾選論文的全文下載並依格式命名儲存",
+  "version": "1.2.0",
+  "description": "協助在華藝線上圖書館依序下載已勾選論文並依指定格式命名儲存，支援無障礙切換與面板拖曳。",
   "permissions": [
     "downloads"
   ],

@@ -1,5 +1,4 @@
-let pendingFilename = null;
-let pendingTimestamp = 0;
+let pendingQueue = [];
 
 function sanitizeFilename(name) {
   return (name || "")
@@ -8,10 +7,22 @@ function sanitizeFilename(name) {
     .trim();
 }
 
+function cleanupExpired() {
+  const now = Date.now();
+  pendingQueue = pendingQueue.filter((item) => now - item.timestamp < 30000);
+}
+
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
+  cleanupExpired();
+
   if (message?.type === "SET_NEXT_DOWNLOAD_FILENAME") {
-    pendingFilename = sanitizeFilename(message.filename);
-    pendingTimestamp = Date.now();
+    const cleanName = sanitizeFilename(message.filename);
+    if (cleanName) {
+      pendingQueue.push({
+        filename: cleanName,
+        timestamp: Date.now()
+      });
+    }
     sendResponse({ ok: true });
     return true;
   }
@@ -33,13 +44,14 @@ chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   }
 });
 
-// 針對由網頁按鈕點擊觸發的下載，套用對應的命名格式
 chrome.downloads.onDeterminingFilename.addListener((downloadItem, suggest) => {
-  const isFresh = Date.now() - pendingTimestamp < 15000;
-  if (pendingFilename && isFresh) {
+  cleanupExpired();
+  const nextItem = pendingQueue.shift();
+
+  if (nextItem && nextItem.filename) {
     const extMatch = (downloadItem.filename || "").match(/\.[a-zA-Z0-9]+$/);
     const ext = extMatch ? extMatch[0] : ".pdf";
-    let finalName = pendingFilename;
+    let finalName = nextItem.filename;
     if (!finalName.toLowerCase().endsWith(ext.toLowerCase())) {
       finalName = finalName.replace(/\.pdf$/i, "") + ext;
     }
@@ -47,8 +59,8 @@ chrome.downloads.onDeterminingFilename.addListener((downloadItem, suggest) => {
       filename: finalName,
       conflictAction: "uniquify"
     });
-    pendingFilename = null;
     return;
   }
+
   suggest();
 });
