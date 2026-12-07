@@ -1,8 +1,4 @@
-以下為你整理好可直接存成 `README.md` 的完整內容，包含使用說明、命名規則、隱私說明與免責聲明。
 
----
-
-```markdown
 # Airiti 勾選論文批次下載器（Chrome 擴充套件）
 
 這是一個針對[華藝線上圖書館 Airiti Library](https://www-ainoscosearch-com.eresources.utaipei.edu.tw/)（含 `airitilibrary` 網域與校內電子資源代理網域）所設計的 Chrome 擴充套件（Manifest V3）。當使用者在查詢結果頁面手動勾選欲下載的論文後，可協助依序點擊「全文下載」並於確認視窗點選「確定」，再將檔案依 `作者(年份)，標題，期刊論文來源.pdf` 格式儲存至本機。
