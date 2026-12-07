@@ -1,4 +1,5 @@
-# Airiti 華藝勾選論文期刊文件批次下載器（無障礙版 Chrome、Edge等 支援擴充套件）
+# Airiti 華藝論文期刊一鍵批次下載助手（專為身障人士與全鍵盤操作設計）
+> 專為身障研究者者設計，支援螢幕報讀器語音朗讀、高對比大字體，免滑鼠、可用報讀軟體操作，一次下載多篇勾選的期刊論文，並自動整理好作者與年份檔名（支援 Chrome、Edge 瀏覽器）。
 點擊下載 [**Airitiautodown.zip（v1.0.0 正式版）**](https://github.com/blues32767/Airitiautodown/releases/download/v1.0.0/Airitiautodown.zip)
 
 > 🌐 **無障礙友善說明與安裝教學網頁**：[**點此前往圖文並茂與螢幕報讀器友善版操作指南**](https://blues32767.github.io/Airitiautodown/)  
