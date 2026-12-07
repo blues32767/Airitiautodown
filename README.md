@@ -1,6 +1,9 @@
 # Airiti 華藝勾選論文期刊文件批次下載器（無障礙版 Chrome、Edge等 支援擴充套件）
 點擊下載 [**Airitiautodown.zip（v1.0.0 正式版）**](https://github.com/blues32767/Airitiautodown/releases/download/v1.0.0/Airitiautodown.zip)
 
+> 🌐 **無障礙友善說明與安裝教學網頁**：[**點此前往圖文並茂與螢幕報讀器友善版操作指南**](https://blues32767.github.io/Airitiautodown/)  
+> *(支援一鍵放大字體、黑底黃字高對比模式切換，以及一步一步安裝引導)*
+> 
 > **「無障礙不是額外加上的功能，而是每個人平等接近知識的起點。」**  
 > 本專案設計精神呼應聯合國《身心障礙者權利公約》（CRPD）第 9 條「無障礙」與第 21 條「資訊近用權」，主張身心障礙者在與其他人平等的基礎上，有權無礙地近用資訊與通信技術及學術資源；同時參考 W3C《網站內容無障礙性指南》（WCAG 2.2）四大核心原則——**可感知（Perceivable）、可操作（Operable）、可理解（Understandable）、強健性（Robust）**，讓不同感官與操作需求的使用者都能獨立完成文獻整理。
 
