@@ -1,0 +1,26 @@
+{
+  "manifest_version": 3,
+  "name": "Airiti 勾選論文批次下載器",
+  "version": "1.0.1",
+  "description": "自動點擊已勾選論文的全文下載並依格式命名儲存",
+  "permissions": [
+    "downloads"
+  ],
+  "host_permissions": [
+    "*://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
